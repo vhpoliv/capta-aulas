@@ -75,9 +75,11 @@ def montar_markdown(meta: dict, paragrafos: list, duracao: float, modelo: str) -
 
 
 def transcrever(modelo: BatchedInferencePipeline, audio: Path, nome_modelo: str, lote: int) -> tuple[str, float]:
+    # aulas são em português; o aula.json do YouTube diz o idioma do vídeo ("auto" = o modelo descobre)
+    idioma = ler_metadados(audio.parent).get("idioma") or "pt"
     segmentos, info = modelo.transcribe(
         str(audio),
-        language="pt",
+        language=None if idioma == "auto" else idioma,
         batch_size=lote,                    # processa vários trechos em paralelo na GPU
         beam_size=5,
         vad_filter=True,                    # ignora silêncios (mais rápido, menos alucinação)
