@@ -51,7 +51,17 @@ inteiro com `javascript_tool`, clicar no botão verde "Capta: abrir ponte" com u
 - O player da Curseduca leva uma chave de acesso no endereço: o Claude **não lê nem repassa** essa chave (nem tokens
   de nenhum site). O usuário abre cada curso, clica no ícone do Capta e em "Capturar curso inteiro" (vira fila).
 - Subido PRO: o usuário abre a aula e usa "Capturar esta aula" / "Capturar trilha inteira".
-- Hotmart, YouTube e Vimeo não são suportados. Vídeo com DRM não baixa (o servidor avisa).
+- A extensão não faz Hotmart (usar `03 - Playwright/`). YouTube e Vimeo não são suportados. Vídeo com DRM não baixa (o servidor avisa).
+
+## Em lote com Playwright (`03 - Playwright/`)
+
+Roda em navegador próprio e entrega ao mesmo servidor. Ler `03 - Playwright/README.md` antes.
+
+- Preparar: `npm install` dentro da pasta. O login é `node login.mjs`: abre a janela e **o usuário** digita a senha.
+- Replays do Subido PRO (Panda e Hotmart): `node subido-replays.mjs --limite 3`, conferir, depois sem limite.
+- Curso do Universo Subido: `node universo.mjs "<url-do-curso>" --limite 3`.
+- Curso no Hotmart Club: `hotmart-club/LEIA.md`.
+- Rodar lote em segundo plano e relatar quantas foram, quantas já existiam e quais falharam.
 
 ## Quando pedirem "transcreve" / "transcreve as aulas que faltam"
 

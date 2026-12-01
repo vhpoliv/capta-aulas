@@ -1,0 +1,13 @@
+{
+  "name": "capta-playwright",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "login": "node login.mjs",
+    "replays": "node subido-replays.mjs",
+    "universo": "node universo.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}

@@ -8,3 +8,7 @@
 __pycache__/
 *.m4a
 .claude/settings.local.json
+**/node_modules/
+**/package-lock.json
+**/*-lista.json
+**/vtts.json

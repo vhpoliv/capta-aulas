@@ -10,8 +10,9 @@ na pasta `#CURSOS`:
 - aula sem legenda: o Capta salva o áudio, e o seu computador transcreve depois;
 - PDFs, planilhas e links da aula vão junto.
 
-Funciona no Subido PRO, no Universo Subido, na Década Milionária e nos Comunicadores Magnéticos.
-Não funciona em Hotmart, YouTube, Vimeo nem em vídeo com proteção contra cópia.
+A extensão funciona no Subido PRO, no Universo Subido, na Década Milionária e nos Comunicadores Magnéticos.
+Ela não faz Hotmart: para isso, e para rodar curso em lote, entram os [scripts de Playwright](03%20-%20Playwright/README.md).
+Nada aqui funciona em YouTube, Vimeo ou vídeo com proteção contra cópia.
 
 **Use só nos cursos que você comprou, para o seu estudo. As aulas ficam no seu computador.**
 
@@ -39,6 +40,17 @@ Se mudar a pasta de lugar, rode o `instalar.bat` de novo.
 
 Para os replays em lote: abra a página de replays, filtre o que quiser (a turma, por exemplo), clique
 no ícone do Capta e em **Capturar todos os replays**. Ele pega só o que ainda não veio.
+
+## Em lote, com Playwright (Panda e Hotmart)
+
+A extensão pega a aula que está na sua frente. Os scripts da pasta `03 - Playwright` abrem um navegador
+próprio, passam pelas aulas com o seu login e entregam tudo **ao mesmo servidor do Capta**:
+
+- leem a página com os mesmos adaptadores da extensão, então não duplicam o que ela já pegou;
+- nos replays do Subido PRO que rodam na **Hotmart**, que a extensão não faz, puxam a legenda de dentro do player;
+- salvam na mesma `#CURSOS`, com o mesmo transcritor para as aulas sem legenda.
+
+Para curso no Hotmart Club há três scripts à parte. [Como preparar e usar](03%20-%20Playwright/README.md).
 
 ## Com o Claude Code
 
