@@ -1,0 +1,30 @@
+:root { --fundo: #fff; --texto: #1c1c1e; --suave: #6b6b70; --borda: #e2e2e6; --acento: #2f6bff; --ok: #1f9d55; --erro: #d93025; }
+@media (prefers-color-scheme: dark) {
+  :root { --fundo: #1c1c1e; --texto: #f2f2f4; --suave: #a0a0a8; --borda: #3a3a3e; --acento: #6e95ff; --ok: #4cc47f; --erro: #ff6b5e; }
+}
+* { box-sizing: border-box; }
+body { width: 380px; margin: 0; padding: 12px 14px; font: 13px/1.4 system-ui, sans-serif; background: var(--fundo); color: var(--texto); }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); margin: 14px 0 6px; }
+label { display: block; font-size: 11px; color: var(--suave); margin-bottom: 6px; flex: 1; }
+input { width: 100%; padding: 5px 7px; margin-top: 2px; border: 1px solid var(--borda); border-radius: 6px; background: transparent; color: var(--texto); font: inherit; }
+.linha { display: flex; gap: 8px; }
+.detalhes { font-size: 11px; color: var(--suave); margin: 4px 0 8px; }
+button { width: 100%; padding: 8px; border: 0; border-radius: 7px; background: var(--acento); color: #fff; font-weight: 600; cursor: pointer; }
+button.secundario { background: transparent; color: var(--suave); border: 1px solid var(--borda); font-weight: 500; padding: 5px; }
+.controle button { margin-bottom: 4px; }
+button:disabled { opacity: .45; cursor: default; }
+.pill { font-size: 11px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--borda); }
+.pill.ok { color: var(--ok); border-color: var(--ok); }
+.pill.off { color: var(--erro); border-color: var(--erro); }
+.aviso { font-size: 12px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--borda); }
+.aviso.erro { color: var(--erro); border-color: var(--erro); }
+.aviso.ok { color: var(--ok); border-color: var(--ok); }
+ul { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow-y: auto; }
+li { padding: 5px 0; border-bottom: 1px solid var(--borda); }
+li .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+li .s { font-size: 11px; color: var(--suave); }
+li.erro .s { color: var(--erro); }
+li.concluido .s, li.baixado .s, li.legenda .s { color: var(--ok); }
+.barra { height: 3px; background: var(--borda); border-radius: 2px; margin-top: 3px; }
+.barra i { display: block; height: 100%; background: var(--acento); border-radius: 2px; }

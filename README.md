@@ -1,0 +1,64 @@
+# Capta: as aulas do Subido PRO viram texto no seu computador
+
+Rever uma aula inteira para achar um trecho de dois minutos custa caro. Com a aula em texto, você
+procura a palavra, ou entrega o material para o Claude consultar.
+
+O Capta é uma extensão do Chrome criada pelo Gustavo. Você abre a aula, clica no ícone e ela é salva
+na pasta `#CURSOS`:
+
+- aula com legenda: a legenda vira texto na hora, sem precisar transcrever;
+- aula sem legenda: o Capta salva o áudio, e o seu computador transcreve depois;
+- PDFs, planilhas e links da aula vão junto.
+
+Funciona no Subido PRO, no Universo Subido, na Década Milionária e nos Comunicadores Magnéticos.
+Não funciona em Hotmart, YouTube, Vimeo nem em vídeo com proteção contra cópia.
+
+**Use só nos cursos que você comprou, para o seu estudo. As aulas ficam no seu computador.**
+
+## O que precisa
+
+Windows 10 ou 11, Google Chrome e [Python 3.12](https://www.python.org/downloads/). Na instalação do
+Python, marque "Add python.exe to PATH".
+
+## Instalar (uma vez só)
+
+1. Nesta página, clique em **Code** e depois em **Download ZIP**.
+2. Extraia a pasta onde ela vai ficar de vez (em Documentos, por exemplo).
+3. Dê dois cliques em `instalar.bat` e espere terminar.
+4. No Chrome, abra `chrome://extensions`, ligue o **Modo do desenvolvedor**, clique em
+   **Carregar sem compactação** e escolha a pasta `01 - Capture`.
+5. Fixe o ícone do Capta na barra do Chrome.
+
+Se mudar a pasta de lugar, rode o `instalar.bat` de novo.
+
+## Capturar as aulas do Subido PRO
+
+1. Entre no Subido PRO com a sua conta e abra a aula.
+2. Dê play, clique no ícone do Capta e, se o servidor estiver desligado, em **Ligar servidor**.
+3. Escolha **Capturar esta aula** ou **Capturar trilha inteira**.
+
+Para os replays em lote: abra a página de replays, filtre o que quiser (a turma, por exemplo), clique
+no ícone do Capta e em **Capturar todos os replays**. Ele pega só o que ainda não veio.
+
+## Com o Claude Code
+
+Abra o Claude Code dentro desta pasta. O arquivo `CLAUDE.md` já explica para ele como o Capta
+funciona. Você pode pedir, por exemplo:
+
+```
+Me ajuda a instalar o Capta e conferir se está tudo funcionando.
+```
+
+```
+Transcreve as aulas que faltam.
+```
+
+Os outros sites e a solução de problemas estão no [LEIA-ME.txt](LEIA-ME.txt).
+
+## Segurança
+
+O Capta liga um servidor pequeno no seu próprio computador. Nesta versão ele só aceita pedido da
+extensão, dos seus scripts e dos sites dos cursos, e não entrega arquivos de fora da pasta dele.
+
+A extensão pede acesso amplo ao navegador para achar o vídeo da aula. Antes de instalar qualquer
+ferramenta de terceiro, vale pedir para o Claude ler o código desta pasta e explicar o que ela faz.

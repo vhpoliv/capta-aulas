@@ -1,0 +1,27 @@
+{
+  "pasta_cursos": "#CURSOS",
+  "cursos": {
+    "subido": "Subido Pro",
+    "universo-subido": "Universo Subido",
+    "decada-milionaria": "A Década Milionária",
+    "comunicadores-magneticos": "A Década Milionária"
+  },
+  "porta": 8765,
+  "baixar_legenda": true,
+  "transcrever": false,
+  "modelo": "large-v3",
+  "idioma": "pt",
+  "modo": "literal",
+  "limiar_confianca": 0.5,
+  "manter_audio": true,
+  "glossario": [
+    "Subido",
+    "Subido PRO",
+    "Sub do Pro",
+    "Prospecta PRO",
+    "De PRO pra PRO",
+    "Máquina de Clientes",
+    "WhatsApp",
+    "Panda Video"
+  ]
+}

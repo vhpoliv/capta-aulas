@@ -1,0 +1,73 @@
+CAPTA - captura e transcreve as aulas dos cursos
+=================================================
+
+O que faz
+---------
+Você abre a aula no Chrome, clica no ícone do Capta e ele salva a aula na pasta #CURSOS:
+- se a aula tem legenda, salva a legenda em texto (já é a transcrição, não baixa nada);
+- se não tem, baixa só o áudio, pra transcrever depois no seu computador;
+- salva junto os materiais da aula (PDFs, planilhas, links).
+
+Sites que funcionam: Subido PRO, Universo Subido (subido.com.br/cst),
+A Década Milionária e Comunicadores Magnéticos (Curseduca).
+Não funciona: Hotmart, YouTube, Vimeo e vídeo com proteção contra cópia (DRM).
+
+Precisa de: Windows 10 ou 11, Google Chrome e Python 3.12 (python.org,
+marcando "Add python.exe to PATH" na instalação).
+
+
+INSTALAR (uma vez só)
+---------------------
+1. Coloque esta pasta onde ela vai ficar de vez (ex.: Documentos). Se mudar de lugar
+   depois, rode o instalar.bat de novo.
+2. Dois cliques em "instalar.bat". Ele instala o ffmpeg e os pacotes do Python.
+   Demora uns minutos (com placa de vídeo NVIDIA baixa uns 3 GB a mais pra transcrever rápido).
+3. No Chrome, abra chrome://extensions
+   - ligue o "Modo do desenvolvedor" (canto de cima, à direita);
+   - clique em "Carregar sem compactação" e escolha a pasta "01 - Capture".
+4. Fixe o ícone do Capta na barra do Chrome (ícone de quebra-cabeça > alfinete).
+
+
+USAR
+----
+1. Abra a aula no site e dê play.
+2. Clique no ícone do Capta. Se aparecer "servidor desligado", clique em "Ligar servidor".
+3. Confira Título / Seção / Trilha e clique em:
+   - "Capturar esta aula", ou
+   - "Capturar trilha inteira" / "Capturar curso inteiro": abre uma aba no fundo e passa
+     por todas as aulas. Pode fechar a janelinha, a captura continua.
+4. As aulas ficam em #CURSOS\<curso>\<seção>\<trilha>\<aula>\
+
+Aula que veio sem legenda fica numa pasta que começa com "T - " e tem o audio.m4a.
+
+
+BAIXAR O CURSO INTEIRO PELO CLAUDE (Universo Subido, A Década Milionária, GTO)
+-----------------------------------------------------------------------------
+1. Abra o Claude Code na pasta principal do Capta (esta pasta, onde está o CLAUDE.md).
+2. Deixe a extensão Claude in Chrome conectada e entre no site do curso com a sua conta.
+3. Ligue o servidor (ícone do Capta > "Ligar servidor").
+4. Peça: "Claude, mapeia este curso e me mostra o que tem: <link do curso>".
+   Depois: "pode baixar tudo". Aula nova depois: "baixa só o que falta nesse curso".
+   Ele abre uma aba "Capta - ponte": deixe aberta até terminar.
+Comunicadores Magnéticos e Subido PRO: o Claude mapeia, mas quem baixa é a extensão
+("Capturar curso inteiro" / "Capturar trilha inteira").
+
+
+TRANSCREVER OS ÁUDIOS
+---------------------
+Peça pro Claude: "transcreve as aulas que faltam". Ou dois cliques em "02 - Transcribe\transcrever.bat".
+Ele acha sozinho todas as pastas "T - ", grava o transcricao.md dentro de cada uma e tira
+o "T - " do nome quando termina. Pode fechar no meio e rodar de novo: continua de onde parou.
+- Na primeira vez ele baixa o modelo de transcrição (uns 1,6 GB).
+- Com placa NVIDIA: 1 hora de aula leva uns 10 minutos. Sem placa: bem mais devagar.
+
+
+SE DER PROBLEMA
+---------------
+- "Não consegui ligar o servidor": rode o instalar.bat de novo e recarregue a extensão
+  (botão de recarregar no card do Capta em chrome://extensions).
+- Pra ver o servidor funcionando numa janela: "01 - Capture - Servidor\iniciar.bat".
+- O log fica em "01 - Capture - Servidor\servidor.log".
+- "Nenhum vídeo detectado": dê play na aula, espere uns segundos e abra o Capta de novo.
+
+Use só pra estudar os cursos que você comprou.

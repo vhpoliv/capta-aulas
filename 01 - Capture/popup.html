@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <strong>Capta</strong>
+    <span id="servidor" class="pill">verificando…</span>
+  </header>
+  <div id="controle" class="controle">
+    <button id="btnLigar" hidden>Ligar servidor</button>
+    <button id="btnDesligar" class="secundario" hidden>Desligar servidor</button>
+  </div>
+
+  <section id="aula">
+    <h2>Esta aula</h2>
+    <p id="aviso" class="aviso" hidden></p>
+    <label>Título <input id="titulo"></label>
+    <div class="linha">
+      <label>Seção <input id="secao" placeholder="ex.: Replays"></label>
+      <label>Trilha <input id="trilha" placeholder="ex.: Consultorias"></label>
+    </div>
+    <label>Data <input id="data" placeholder="AAAA-MM-DD"></label>
+    <p class="detalhes">
+      Vídeo: <span id="stream">—</span> · Legenda: <span id="legenda">—</span><br>
+      Materiais: <span id="materiais">—</span> · Site: <span id="adaptador">—</span>
+    </p>
+    <button id="btnAula" disabled>Capturar esta aula</button>
+  </section>
+
+  <section id="blocoTrilha" hidden>
+    <h2>Trilha</h2>
+    <p class="detalhes" id="explicaTrilha"><span id="qtdAulas">0</span> aulas encontradas na lista desta página.
+      Usa a Seção e a Trilha preenchidas acima.</p>
+    <button id="btnTrilha">Capturar trilha inteira</button>
+    <p id="progressoTrilha" class="detalhes"></p>
+  </section>
+
+  <section id="blocoAuto" hidden>
+    <h2>Subido PRO automático</h2>
+    <p class="detalhes">Lê os cards de replay que estão na página (use o filtro que quiser, ex.: Turma 2025) e captura só o que ainda não veio. Pode fechar esta janela.</p>
+    <button id="btnAuto">Capturar todos os replays</button>
+    <p id="progressoAuto" class="detalhes"></p>
+  </section>
+
+  <section id="blocoErros" hidden>
+    <h2>Com erro</h2>
+    <p class="detalhes" id="qtdErros"></p>
+    <button id="btnErros">Recapturar pelo link</button>
+  </section>
+
+  <section>
+    <h2 id="tituloFila">Fila</h2>
+    <ul id="fila"><li class="detalhes">—</li></ul>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

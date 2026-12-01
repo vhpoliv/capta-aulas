@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Capta",
+  "version": "0.5.0",
+  "description": "Captura as aulas que você assiste: legenda (texto pronto), materiais e, se não tiver legenda, o áudio. Salva em #CURSOS.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArzwzvTwEsbsaCStJyqbvk+hRZtotbNXVNU7EdIOsmrDxtkuP+EBVHIYS5oLTqGWEXtrPOTopg6St1x5DkVSB2fGUNUglvH+TR29RhB+xlimzm9c9jrVybBd+v+TXkSFJ8rp6ExTqUpvO6EicMGVY1OelDXpOZ3NiWsy2Cl9TVbMdatt6bD+lAuUN6FglIRC3xORLF9i1jA34DEAdqOL+32yORIFjjVady7GaXCpUv/ZuNDa9KUR4aLdaz34OcQ8VoRlGRnhrq/IGwfgPgw0hh5vFuGXInF2gGJyISA4toRevdo1G6Ru/4Mei5F9tgAOMBgTrsh20neNLdyf2bWhIvQIDAQAB",
+  "permissions": ["webRequest", "storage", "tabs", "scripting", "nativeMessaging"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "icons": { "16": "icones/icone16.png", "32": "icones/icone32.png", "48": "icones/icone48.png", "128": "icones/icone128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Capta", "default_icon": { "16": "icones/icone16.png", "32": "icones/icone32.png", "48": "icones/icone48.png", "128": "icones/icone128.png" } }
+}

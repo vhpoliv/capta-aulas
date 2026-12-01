@@ -1,0 +1,10 @@
+# aulas e dados de quem usa: nunca sobem
+\#CURSOS/
+**/estado.json
+**/estado.tmp
+**/servidor.log
+**/coletas/
+**/.venv/
+__pycache__/
+*.m4a
+.claude/settings.local.json

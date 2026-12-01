@@ -1,0 +1,7 @@
+{
+  "name": "capta.servidor",
+  "description": "Liga o servidor local do Capta",
+  "path": "ligar.bat",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://piimagdombffhodfnlifgehhhfpidaek/"]
+}
