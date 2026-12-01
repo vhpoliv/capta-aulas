@@ -12,7 +12,8 @@ na pasta `#CURSOS`:
 
 A extensão funciona no Subido PRO, no Universo Subido, na Década Milionária e nos Comunicadores Magnéticos.
 Ela não faz Hotmart: para isso, e para rodar curso em lote, entram os [scripts de Playwright](03%20-%20Playwright/README.md).
-Nada aqui funciona em YouTube, Vimeo ou vídeo com proteção contra cópia.
+Para o YouTube há um [script próprio](04%20-%20YouTube/README.md), que pega a legenda do vídeo.
+Vimeo e vídeo com proteção contra cópia ficam de fora.
 
 **Use só nos cursos que você comprou, para o seu estudo. As aulas ficam no seu computador.**
 
@@ -54,6 +55,12 @@ Para curso no Hotmart Club há três scripts à parte. [Como preparar e usar](03
 
 Para o Claude Code comandar o navegador direto, use o
 [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli), da própria Microsoft.
+
+## Legendas do YouTube
+
+O script da pasta `04 - YouTube` pega a legenda de um vídeo, de uma playlist ou de um canal e salva em
+texto na `#CURSOS`, sem baixar o vídeo. Se não houver legenda, baixa o áudio para o transcritor do Capta.
+[Como usar](04%20-%20YouTube/README.md).
 
 ## Com o Claude Code
 

@@ -10,8 +10,8 @@ Você abre a aula no Chrome, clica no ícone do Capta e ele salva a aula na past
 
 Sites que funcionam: Subido PRO, Universo Subido (subido.com.br/cst),
 A Década Milionária e Comunicadores Magnéticos (Curseduca).
-A extensão não faz Hotmart (veja a pasta "03 - Playwright"). YouTube, Vimeo e vídeo
-com proteção contra cópia (DRM) ficam de fora.
+A extensão não faz Hotmart (veja a pasta "03 - Playwright"). Para o YouTube, veja a pasta
+"04 - YouTube". Vimeo e vídeo com proteção contra cópia (DRM) ficam de fora.
 
 Precisa de: Windows 10 ou 11, Google Chrome e Python 3.12 (python.org,
 marcando "Add python.exe to PATH" na instalação).

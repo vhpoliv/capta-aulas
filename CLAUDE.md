@@ -51,7 +51,7 @@ inteiro com `javascript_tool`, clicar no botão verde "Capta: abrir ponte" com u
 - O player da Curseduca leva uma chave de acesso no endereço: o Claude **não lê nem repassa** essa chave (nem tokens
   de nenhum site). O usuário abre cada curso, clica no ícone do Capta e em "Capturar curso inteiro" (vira fila).
 - Subido PRO: o usuário abre a aula e usa "Capturar esta aula" / "Capturar trilha inteira".
-- A extensão não faz Hotmart (usar `03 - Playwright/`). YouTube e Vimeo não são suportados. Vídeo com DRM não baixa (o servidor avisa).
+- A extensão não faz Hotmart (usar `03 - Playwright/`) nem YouTube (usar `04 - YouTube/`). Vimeo não é suportado. Vídeo com DRM não baixa (o servidor avisa).
 
 ## Em lote com Playwright (`03 - Playwright/`)
 
@@ -64,6 +64,11 @@ Roda em navegador próprio e entrega ao mesmo servidor. Ler `03 - Playwright/REA
 - Rodar lote em segundo plano e relatar quantas foram, quantas já existiam e quais falharam.
 - Para investigar uma página ou conduzir o Hotmart Club: https://github.com/microsoft/playwright-cli
   (`playwright-cli --help`). Senha quem digita é o usuário.
+
+## YouTube (`04 - YouTube/`)
+
+Legenda de vídeo, playlist ou canal: `node youtube.mjs <url>` ou `node youtube.mjs --canal @nome --limite 20`
+(ver o README da pasta). Não precisa do servidor. Sem legenda, o áudio vai para uma pasta `T - `.
 
 ## Quando pedirem "transcreve" / "transcreve as aulas que faltam"
 
