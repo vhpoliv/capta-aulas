@@ -3,10 +3,11 @@
 Este script pega a **legenda do YouTube** e salva em texto, sem baixar o vídeo. Serve para um vídeo, uma
 playlist ou um canal inteiro, e salva na mesma `#CURSOS` do Capta.
 
-1. **Legenda primeiro.** Usa a legenda em português escrita pelo autor. Quando não há, usa a automática do
-   YouTube. O resultado sai em `.txt` (texto corrido) e `.vtt` (com os tempos).
+1. **Legenda primeiro, em qualquer idioma.** Antes de baixar, o script consulta quais legendas o vídeo tem.
+   Havendo português, escrito pelo autor ou automático, usa essa. Se não houver, usa a do idioma original do
+   vídeo. Ele evita a tradução automática. O resultado sai em `.txt` (texto corrido) e `.vtt` (com os tempos).
 2. **Sem legenda, vai pelo áudio.** Baixa só o áudio para uma pasta `T - `. O transcritor do Capta
-   (`02 - Transcribe`) transforma em texto no seu computador, sem chave de API.
+   (`02 - Transcribe`) transforma em texto no seu computador, no idioma do vídeo, sem chave de API.
 
 ## Preparar (uma vez)
 
