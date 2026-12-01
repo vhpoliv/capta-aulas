@@ -21,10 +21,12 @@ const opcao = (n) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i 
 const LIMITE = Number(opcao('limite') || 30);
 const SO_AUDIO = argv.includes('--audio');
 const TENTATIVAS = 4;
-const COMUM = ['--no-update', '--js-runtimes', 'node', '--extractor-args', 'youtube:player_client=android,web'];
+const COMUM = ['--no-update', '--js-runtimes', 'node'];
+// Duas formas de consultar o YouTube: às vezes uma responde sem a legenda e a outra responde com ela.
+const CLIENTE = ['--extractor-args', 'youtube:player_client=android,web'];
 
-function ytdlp(args) {
-  const r = spawnSync('yt-dlp', [...COMUM, ...args], {
+function ytdlp(args, cliente = CLIENTE) {
+  const r = spawnSync('yt-dlp', [...COMUM, ...cliente, ...args], {
     encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' },
   });
   if (r.error) { console.error('Não achei o yt-dlp. Instale com: winget install yt-dlp.yt-dlp'); process.exit(1); }
@@ -54,9 +56,27 @@ if (!entradas.length) {
   process.exit(1);
 }
 
-// abre playlist e canal em vídeos avulsos
-const ids = [...new Set(entradas.flatMap((u) => ytdlp(['--flat-playlist', '--playlist-end', String(LIMITE), '--print', '%(id)s', u])
-  .saida.split(/\r?\n/).map((l) => l.trim()).filter((l) => /^[\w-]{11}$/.test(l))))];
+// Vídeo avulso: o id já está no endereço. Playlist e canal: pergunta ao YouTube, com três tentativas,
+// e avisa quando a lista não vem (nunca responde "0 vídeos" como se estivesse tudo certo).
+async function abrir(u) {
+  const direto = u.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/live\/)([\w-]{11})/)?.[1];
+  if (direto) return [direto];
+  for (let t = 1; t <= 3; t++) {
+    const r = ytdlp(['--flat-playlist', '--playlist-end', String(LIMITE), '--print', '%(id)s', u]);
+    const achados = r.saida.split(/\r?\n/).map((l) => l.trim()).filter((l) => /^[\w-]{11}$/.test(l));
+    if (achados.length) return achados;
+    if (t < 3) await dormir(t * 10_000);
+    else {
+      console.error(`Não consegui listar: ${u}\n${r.tudo.split(/\r?\n/).filter((l) => l.startsWith('ERROR')).pop() || 'o YouTube não devolveu vídeos'}`);
+      process.exitCode = 1;
+    }
+  }
+  return [];
+}
+
+const achados = [];
+for (const u of entradas) achados.push(...await abrir(u));
+const ids = [...new Set(achados)];
 const ja = salvos(BASE);
 const fila = ids.filter((id) => !ja.has(id));
 console.log(`${ids.length} vídeos · ${ids.length - fila.length} já salvos · ${fila.length} por fazer`);
@@ -98,6 +118,24 @@ async function dados(url) {
   return { erro };
 }
 
+// Legenda do autor quando existe; senão a automática (pt-orig é a automática do áudio em português).
+// Uma resposta sem legenda não basta para concluir que o vídeo não tem: tenta três vezes.
+// Devolve { vtt }, {} (sem legenda) ou { erro } (existe ou pode existir, mas o download falhou).
+async function legenda(pasta, url) {
+  let erro = null;
+  for (const [t, cliente] of [CLIENTE, [], CLIENTE].entries()) {
+    const { tudo } = ytdlp(['--skip-download', '--write-subs', '--write-auto-subs', '--sub-langs', 'pt-BR,pt-orig,pt', '--sub-format', 'vtt', '-o', join(pasta, 'legenda.%(ext)s'), url], cliente);
+    const vtt = ['pt-BR', 'pt-orig', 'pt'].map((l) => join(pasta, `legenda.${l}.vtt`)).find((a) => existsSync(a));
+    if (vtt) return { vtt };
+    const limite = /429|HTTP Error 403/.test(tudo);
+    if (limite || /Unable to download video subtitles|^ERROR/m.test(tudo)) {
+      erro = tudo.split(/\r?\n/).filter((l) => /ERROR|subtitles/.test(l)).pop()?.slice(0, 160) || 'a legenda não baixou';
+    }
+    if (t < 2) await dormir(limite ? (t + 1) * 40_000 : 5_000);
+  }
+  return erro ? { erro } : {};
+}
+
 const falhas = [];
 for (const [i, id] of fila.entries()) {
   const url = `https://www.youtube.com/watch?v=${id}`;
@@ -113,12 +151,15 @@ for (const [i, id] of fila.entries()) {
   const gravaMeta = (onde, completo) => writeFileSync(join(onde, 'aula.json'), JSON.stringify({ ...meta, completo }, null, 1), 'utf8');
 
   if (!SO_AUDIO) {
-    // legenda do autor quando existe; senão a automática. pt-orig é a automática do áudio em português.
-    const vtt = await comEspera(
-      ['--skip-download', '--write-subs', '--write-auto-subs', '--sub-langs', 'pt-BR,pt-orig,pt', '--sub-format', 'vtt', '-o', join(pasta, 'legenda.%(ext)s'), url],
-      () => ['pt-BR', 'pt-orig', 'pt'].map((l) => join(pasta, `legenda.${l}.vtt`)).find((a) => existsSync(a)));
-    if (vtt) {
-      const bruto = readFileSync(vtt, 'utf8');
+    const r = await legenda(pasta, url);
+    if (r.erro) {
+      rmSync(pasta, { recursive: true, force: true });
+      falhas.push(`${url}  ${r.erro}`);
+      console.log(`  FALHOU a legenda: ${r.erro}`);
+      continue;
+    }
+    if (r.vtt) {
+      const bruto = readFileSync(r.vtt, 'utf8');
       const arq = nomePasta(titulo, 45);
       writeFileSync(join(pasta, `${arq}.vtt`), bruto, 'utf8');
       writeFileSync(join(pasta, `${arq}.txt`), `${vttParaTexto(bruto)}\n`, 'utf8');
