@@ -65,6 +65,25 @@ para você escolher a turma antes de começar. O `--ver` mostra o navegador trab
 
 Se aparecer aviso de login expirado, rode o `login.mjs` de novo.
 
+## Playwright CLI: o navegador na mão do Claude
+
+[microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) é a ferramenta oficial da Microsoft para
+o Claude Code (ou outro agente de código) comandar o navegador por linha de comando: abrir página, clicar, ler a
+tela e rodar JavaScript. Segundo a própria documentação, gasta menos contexto que o Playwright MCP.
+
+Aqui ele serve para o que os scripts prontos não cobrem: investigar uma aula que falhou, quando o site mudar,
+ou conduzir os passos do [Hotmart Club](hotmart-club/LEIA.md). Os scripts desta pasta não dependem dele.
+
+```
+npm install -g @playwright/cli@latest
+playwright-cli install --skills
+playwright-cli open https://pro-v5.subido.com.br/replays --headed --persistent
+```
+
+Rode o `install --skills` na pasta principal do Capta, para o Claude Code aprender os comandos. Na janela que
+abrir, a senha é digitada por você. Com `--persistent`, o login fica salvo no seu computador. Os comandos
+atualizados estão no [repositório oficial](https://github.com/microsoft/playwright-cli).
+
 ## Pelo Claude Code
 
 Com o Claude Code aberto na pasta principal, peça: "prepara o Playwright e traz 3 replays do Subido PRO para

@@ -52,6 +52,9 @@ próprio, passam pelas aulas com o seu login e entregam tudo **ao mesmo servidor
 
 Para curso no Hotmart Club há três scripts à parte. [Como preparar e usar](03%20-%20Playwright/README.md).
 
+Para o Claude Code comandar o navegador direto, use o
+[microsoft/playwright-cli](https://github.com/microsoft/playwright-cli), da própria Microsoft.
+
 ## Com o Claude Code
 
 Abra o Claude Code dentro desta pasta. O arquivo `CLAUDE.md` já explica para ele como o Capta

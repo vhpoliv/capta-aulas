@@ -9,6 +9,8 @@ __pycache__/
 *.m4a
 .claude/settings.local.json
 **/node_modules/
+.playwright-cli/
+.claude/skills/playwright-cli/
 **/package-lock.json
 **/*-lista.json
 **/vtts.json

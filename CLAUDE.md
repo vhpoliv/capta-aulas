@@ -62,6 +62,8 @@ Roda em navegador próprio e entrega ao mesmo servidor. Ler `03 - Playwright/REA
 - Curso do Universo Subido: `node universo.mjs "<url-do-curso>" --limite 3`.
 - Curso no Hotmart Club: `hotmart-club/LEIA.md`.
 - Rodar lote em segundo plano e relatar quantas foram, quantas já existiam e quais falharam.
+- Para investigar uma página ou conduzir o Hotmart Club: https://github.com/microsoft/playwright-cli
+  (`playwright-cli --help`). Senha quem digita é o usuário.
 
 ## Quando pedirem "transcreve" / "transcreve as aulas que faltam"
 
