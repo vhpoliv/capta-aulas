@@ -1,28 +1,24 @@
-# Capta: as aulas do Subido PRO viram texto no seu computador
+# Capta: as aulas viram texto no seu computador
 
 Rever uma aula inteira para achar um trecho de dois minutos custa caro. Com a aula em texto, você
 procura a palavra, ou entrega o material para o Claude consultar.
 
-O Capta é uma extensão do Chrome criada pelo Gustavo. Você abre a aula, clica no ícone e ela é salva
-na pasta `#CURSOS`:
+O Capta é uma extensão do Chrome criada pelo Gustavo. Os scripts de Playwright e de YouTube completam o que
+ela não faz. Tudo cai na mesma pasta, a `#CURSOS`.
 
-- aula com legenda: a legenda vira texto na hora, sem precisar transcrever;
-- aula sem legenda: o Capta salva o áudio, e o seu computador transcreve depois;
-- PDFs, planilhas e links da aula vão junto.
-
-A extensão funciona no Subido PRO, no Universo Subido, na Década Milionária e nos Comunicadores Magnéticos.
-Ela não faz Hotmart: para isso, e para rodar curso em lote, entram os [scripts de Playwright](03%20-%20Playwright/README.md).
-Para o YouTube há um [script próprio](04%20-%20YouTube/README.md), que pega a legenda do vídeo.
-Vimeo e vídeo com proteção contra cópia ficam de fora.
+| O que você quer | Por onde |
+|---|---|
+| A aula que você está vendo | extensão (passo 2) |
+| Replays e cursos em lote, Panda e Hotmart | Playwright (passo 3) |
+| Curso no Hotmart Club | [scripts do Club](03%20-%20Playwright/hotmart-club/LEIA.md) |
+| Vídeo, playlist ou canal do YouTube | YouTube (passo 4) |
 
 **Use só nos cursos que você comprou, para o seu estudo. As aulas ficam no seu computador.**
 
-## O que precisa
+## Passo 1: instalar (uma vez só)
 
-Windows 10 ou 11, Google Chrome e [Python 3.12](https://www.python.org/downloads/). Na instalação do
-Python, marque "Add python.exe to PATH".
-
-## Instalar (uma vez só)
+Precisa de Windows 10 ou 11, Google Chrome e [Python 3.12](https://www.python.org/downloads/) (na instalação,
+marque "Add python.exe to PATH"). Para os passos 3 e 4, também o [Node.js](https://nodejs.org) 20 ou mais novo.
 
 1. Nesta página, clique em **Code** e depois em **Download ZIP**.
 2. Extraia a pasta onde ela vai ficar de vez (em Documentos, por exemplo).
@@ -33,49 +29,78 @@ Python, marque "Add python.exe to PATH".
 
 Se mudar a pasta de lugar, rode o `instalar.bat` de novo.
 
-## Capturar as aulas do Subido PRO
+## Passo 2: capturar pela extensão
 
-1. Entre no Subido PRO com a sua conta e abra a aula.
+Funciona no Subido PRO, no Universo Subido, na Década Milionária e nos Comunicadores Magnéticos.
+
+1. Entre no curso com a sua conta e abra a aula.
 2. Dê play, clique no ícone do Capta e, se o servidor estiver desligado, em **Ligar servidor**.
 3. Escolha **Capturar esta aula** ou **Capturar trilha inteira**.
 
-Para os replays em lote: abra a página de replays, filtre o que quiser (a turma, por exemplo), clique
-no ícone do Capta e em **Capturar todos os replays**. Ele pega só o que ainda não veio.
+Replays do Subido PRO em lote: abra a página de replays, filtre o que quiser (a turma, por exemplo), clique no
+ícone do Capta e em **Capturar todos os replays**.
 
-## Em lote, com Playwright (Panda e Hotmart)
+## Passo 3: em lote com Playwright (Panda e Hotmart)
 
-A extensão pega a aula que está na sua frente. Os scripts da pasta `03 - Playwright` abrem um navegador
-próprio, passam pelas aulas com o seu login e entregam tudo **ao mesmo servidor do Capta**:
+1. Ligue o servidor do Capta (ícone da extensão, ou `iniciar.bat`).
+2. Abra o terminal na pasta `03 - Playwright` e prepare (só na primeira vez):
 
-- leem a página com os mesmos adaptadores da extensão, então não duplicam o que ela já pegou;
-- nos replays do Subido PRO que rodam na **Hotmart**, que a extensão não faz, puxam a legenda de dentro do player;
-- salvam na mesma `#CURSOS`, com o mesmo transcritor para as aulas sem legenda.
+```
+npm install
+node login.mjs
+```
 
-Para curso no Hotmart Club há três scripts à parte. [Como preparar e usar](03%20-%20Playwright/README.md).
+3. Entre na sua conta na janela que abrir e feche a janela. Para o Universo Subido, faça também:
+
+```
+node login.mjs https://www.subido.com.br/ptBR/login
+```
+
+4. Rode o que precisar:
+
+```
+node subido-replays.mjs
+node subido-replays.mjs --filtrar
+node universo.mjs "<endereço do curso>"
+```
+
+Os replays da Hotmart, que a extensão não faz, entram no mesmo comando. [Detalhes](03%20-%20Playwright/README.md).
+Para curso no Hotmart Club, siga [este passo a passo](03%20-%20Playwright/hotmart-club/LEIA.md).
 
 Para o Claude Code comandar o navegador direto, use o
 [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli), da própria Microsoft.
 
-## Legendas do YouTube
+## Passo 4: legendas do YouTube
 
-O script da pasta `04 - YouTube` pega a legenda de um vídeo, de uma playlist ou de um canal e salva em
-texto na `#CURSOS`, sem baixar o vídeo. Se não houver legenda, baixa o áudio para o transcritor do Capta.
-[Como usar](04%20-%20YouTube/README.md).
+1. Instale o yt-dlp (só na primeira vez): `winget install yt-dlp.yt-dlp`
+2. Abra o terminal na pasta `04 - YouTube` e rode:
+
+```
+node youtube.mjs "<link do vídeo ou da playlist>"
+node youtube.mjs --canal @nomedocanal --limite 20
+```
+
+Pega a legenda em qualquer idioma, sem baixar o vídeo. [Detalhes](04%20-%20YouTube/README.md).
+
+## Passo 5: transcrever o que veio sem legenda
+
+Aula ou vídeo sem legenda fica numa pasta que começa com `T - `, com o áudio. Dê dois cliques em
+`02 - Transcribe\transcrever.bat`. Com a placa de vídeo NVIDIA e o driver em dia, vai bem mais rápido.
 
 ## Com o Claude Code
 
-Abra o Claude Code dentro desta pasta. O arquivo `CLAUDE.md` já explica para ele como o Capta
-funciona. Você pode pedir, por exemplo:
+Abra o Claude Code dentro da pasta do Capta. O arquivo `CLAUDE.md` já explica para ele como tudo funciona.
+Você pode pedir, por exemplo:
 
 ```
-Me ajuda a instalar o Capta e conferir se está tudo funcionando.
+Me ajuda a instalar o Capta.
 ```
 
 ```
-Transcreve as aulas que faltam.
+Traz os replays do Subido PRO e depois transcreve o que faltar.
 ```
 
-Os outros sites e a solução de problemas estão no [LEIA-ME.txt](LEIA-ME.txt).
+Solução de problemas no [LEIA-ME.txt](LEIA-ME.txt).
 
 ## Segurança
 

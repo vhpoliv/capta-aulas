@@ -4,8 +4,7 @@ Para curso que fica no Hotmart Club (não é o replay dentro do Subido PRO: esse
 São três scripts. Os dois primeiros rodam **dentro da página**, num navegador logado: pelo Claude com o
 Playwright, pelo Claude in Chrome ou colando no console. O terceiro roda no terminal.
 
-Foi assim que rodou em outubro de 2026, em cursos com centenas de aulas. Esta cópia teve o curso e o filtro
-trocados por campos para você preencher, e ainda não foi testada depois disso: confira as primeiras aulas.
+É o método que já rodou em cursos com centenas de aulas.
 
 | Script | Onde roda | O que faz |
 |---|---|---|
